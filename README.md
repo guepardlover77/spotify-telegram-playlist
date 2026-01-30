@@ -20,7 +20,7 @@ Bot d'automatisation Spotify controlable via Telegram. Lance automatiquement une
 ### 1. Cloner le repository
 
 ```bash
-git clone https://github.com/VOTRE_USERNAME/spotify-telegram-playlist.git
+git clone https://github.com/guepardlover77/spotify-telegram-playlist.git
 cd spotify-telegram-playlist
 ```
 
