@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify Retro Player</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body class="retro-light">
+    <div class="container">
+        <div class="player-container">
+            <!-- Cadre de l'horloge -->
+            <div class="clock-frame">
+                <div class="clock-face">
+                    <!-- Chiffres horaires -->
+                    <div class="hour-marker" style="--hour: 1;">|</div>
+                    <div class="hour-marker" style="--hour: 2;">|</div>
+                    <div class="hour-marker" style="--hour: 3;">|</div>
+                    <div class="hour-marker" style="--hour: 4;">|</div>
+                    <div class="hour-marker" style="--hour: 5;">|</div>
+                    <div class="hour-marker" style="--hour: 6;">|</div>
+                    <div class="hour-marker" style="--hour: 7;">|</div>
+                    <div class="hour-marker" style="--hour: 8;">|</div>
+                    <div class="hour-marker" style="--hour: 9;">|</div>
+                    <div class="hour-marker" style="--hour: 10;">|</div>
+                    <div class="hour-marker" style="--hour: 11;">|</div>
+                    <div class="hour-marker" style="--hour: 12;">|</div>
+                    
+                    <!-- Aiguille de progression -->
+                    <div class="clock-hand" id="clockHand"></div>
+                    
+                    <!-- Bouton central -->
+                    <div class="center-button-container">
+                        <button class="vinyl-button" id="playPauseButton">
+                            <span class="button-icon" id="buttonIcon">▶</span>
+                            <span class="button-text" id="buttonText">PLAY</span>
+                            <div class="listening-time" id="listeningTime">0h 0m</div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Bouton de thème -->
+        <button class="theme-toggle" id="themeToggle">
+            <span class="theme-icon">☀️</span>
+        </button>
+        
+        <!-- Son de clic (caché) -->
+        <audio id="clickSound" src="/static/sounds/click.mp3" preload="auto"></audio>
+    </div>
+    
+    <script src="/static/script.js"></script>
+</body>
+</html>

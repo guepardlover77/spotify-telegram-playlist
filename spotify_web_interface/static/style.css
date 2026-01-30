@@ -1,0 +1,235 @@
+/* Style rétro pour l'interface Spotify */
+
+:root {
+    --primary-color: #2D4A3E;
+    --secondary-color: #F5E6B8;
+    --accent-color: #D4A56F;
+    --text-color: #2D4A3E;
+    --background-color: #F5F5DC;
+    --clock-size: min(90vmin, 500px);
+    --button-size: min(30vmin, 180px);
+}
+
+.retro-dark {
+    --primary-color: #F5E6B8;
+    --secondary-color: #2D4A3E;
+    --accent-color: #D4A56F;
+    --text-color: #F5E6B8;
+    --background-color: #1E1E1E;
+}
+
+/* Reset et base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto Mono', monospace;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    overflow: hidden;
+}
+
+.container {
+    width: 100%;
+    max-width: var(--clock-size);
+    position: relative;
+}
+
+/* Cadre de l'horloge */
+.clock-frame {
+    width: var(--clock-size);
+    height: var(--clock-size);
+    border: 15px solid var(--primary-color);
+    border-radius: 50%;
+    position: relative;
+    box-shadow: 0 0 0 10px var(--secondary-color),
+                0 0 30px rgba(0, 0, 0, 0.3);
+    background: linear-gradient(135deg, var(--background-color) 0%, var(--secondary-color) 100%);
+}
+
+.clock-face {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+/* Marqueurs horaires */
+.hour-marker {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    font-size: calc(var(--clock-size) * 0.08);
+    font-weight: bold;
+    color: var(--primary-color);
+    transform-origin: center;
+}
+
+.hour-marker[style*="--hour: 1"] { transform: rotate(30deg); }
+.hour-marker[style*="--hour: 2"] { transform: rotate(60deg); }
+.hour-marker[style*="--hour: 3"] { transform: rotate(90deg); }
+.hour-marker[style*="--hour: 4"] { transform: rotate(120deg); }
+.hour-marker[style*="--hour: 5"] { transform: rotate(150deg); }
+.hour-marker[style*="--hour: 6"] { transform: rotate(180deg); }
+.hour-marker[style*="--hour: 7"] { transform: rotate(210deg); }
+.hour-marker[style*="--hour: 8"] { transform: rotate(240deg); }
+.hour-marker[style*="--hour: 9"] { transform: rotate(270deg); }
+.hour-marker[style*="--hour: 10"] { transform: rotate(300deg); }
+.hour-marker[style*="--hour: 11"] { transform: rotate(330deg); }
+.hour-marker[style*="--hour: 12"] { transform: rotate(0deg); }
+
+/* Aiguille de l'horloge */
+.clock-hand {
+    position: absolute;
+    width: 50%;
+    height: 4px;
+    background: linear-gradient(to right, var(--accent-color), var(--primary-color));
+    top: 50%;
+    left: 50%;
+    transform-origin: left center;
+    border-radius: 2px;
+    box-shadow: 0 0 10px rgba(212, 165, 111, 0.7);
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.clock-hand::after {
+    content: '';
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background: var(--accent-color);
+    border-radius: 50%;
+    right: -8px;
+    top: -6px;
+    box-shadow: 0 0 10px rgba(212, 165, 111, 0.9);
+}
+
+/* Bouton central style vinyle */
+.center-button-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: var(--button-size);
+    height: var(--button-size);
+}
+
+.vinyl-button {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+    border: none;
+    color: var(--secondary-color);
+    font-family: 'Press Start 2P', cursive;
+    font-size: calc(var(--button-size) * 0.15);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 0 8px var(--secondary-color),
+                0 10px 30px rgba(0, 0, 0, 0.4);
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+.vinyl-button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 0 8px var(--secondary-color),
+                0 15px 40px rgba(0, 0, 0, 0.5);
+}
+
+.vinyl-button:active {
+    transform: scale(0.98);
+}
+
+.button-icon {
+    display: block;
+    margin-top: calc(var(--button-size) * 0.2);
+    font-size: calc(var(--button-size) * 0.3);
+    transition: all 0.2s ease;
+}
+
+.button-text {
+    display: block;
+    font-size: calc(var(--button-size) * 0.1);
+    margin-top: calc(var(--button-size) * 0.05);
+    letter-spacing: 2px;
+}
+
+.listening-time {
+    position: absolute;
+    bottom: calc(var(--button-size) * 0.15);
+    width: 100%;
+    text-align: center;
+    font-family: 'Roboto Mono', monospace;
+    font-size: calc(var(--button-size) * 0.08);
+    font-weight: bold;
+    color: rgba(255, 255, 255, 0.9);
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/* Bouton de thème */
+.theme-toggle {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--primary-color);
+    color: var(--secondary-color);
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+    z-index: 100;
+}
+
+.theme-toggle:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+}
+
+.retro-dark .theme-toggle {
+    background: var(--accent-color);
+}
+
+/* Animations */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.playing .vinyl-button {
+    animation: pulse 2s infinite;
+}
+
+.playing .button-icon {
+    transform: scale(1.1);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    :root {
+        --clock-size: 90vmin;
+        --button-size: 35vmin;
+    }
+}
+
+@media (max-width: 480px) {
+    .listening-time {
+        font-size: calc(var(--button-size) * 0.07);
+    }
+}
